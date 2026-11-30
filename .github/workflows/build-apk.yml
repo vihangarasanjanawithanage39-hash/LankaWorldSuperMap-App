@@ -71,6 +71,8 @@ jobs:
           }
           EOF
           npx cap add android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r www/apk-icons/* android/app/src/main/res/
           sed -i 's/compileSdkVersion = .*/compileSdkVersion = 35/' android/variables.gradle || true
           sed -i 's/targetSdkVersion = .*/targetSdkVersion = 35/' android/variables.gradle || true
           sed -i 's/minSdkVersion = .*/minSdkVersion = 23/' android/variables.gradle || true
