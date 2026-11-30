@@ -74,6 +74,16 @@ jobs:
           sed -i 's/compileSdkVersion = .*/compileSdkVersion = 35/' android/variables.gradle || true
           sed -i 's/targetSdkVersion = .*/targetSdkVersion = 35/' android/variables.gradle || true
           sed -i 's/minSdkVersion = .*/minSdkVersion = 23/' android/variables.gradle || true
+          cat << 'GRADLE' >> android/build.gradle
+
+          allprojects {
+              configurations.all {
+                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+              }
+          }
+          GRADLE
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />|' android/app/src/main/AndroidManifest.xml || true
           cd android
           ./gradlew assembleDebug
       - name: Publish APK to Releases
